@@ -27,6 +27,7 @@ in {
     gh
     python314
     (lib.lowPrio python312)
+    claude-code
 
     #Container tools
     docker
@@ -196,7 +197,7 @@ in {
         autocrlf   = "input";
         whitespace = "trailing-space,space-before-tab";
       };
-      credential.helper = "osxkeychain";
+      credential.helper = "store";
       color.ui          = "auto";
       log.date          = "iso";
     };
@@ -222,7 +223,7 @@ programs.delta = {
       syntax-theme = "Dracula";
     };
   };
-  /*
+  
   # ┌───────────────────────────────────────────────────────────────┐
   # │  KITTY                                                        │
   # └───────────────────────────────────────────────────────────────┘
@@ -248,7 +249,6 @@ programs.delta = {
       inactive_tab_foreground    = "#666C7A";
     };
   };
-  */
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
 }

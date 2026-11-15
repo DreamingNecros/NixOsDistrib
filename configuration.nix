@@ -77,7 +77,7 @@ in {
 
   # Enable the GNOME Desktop Environment.
   services.displayManager.gdm.enable = true;
-  services.xserver.desktopManager.gnome.enable = true;
+  services.desktopManager.gnome.enable = true;
 
   # Configure keymap in X11
   services.xserver.xkb = {
@@ -112,6 +112,7 @@ in {
   #virtualisation.docker.enable = true;
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.${ vars.username } = {
+    shell = pkgs.zsh;
     isNormalUser = true;
     description = "${vars.username}";
     extraGroups = [ "networkmanager" "wheel" "docker" ];
@@ -209,6 +210,8 @@ in {
   # this value at the release version of the first install of this system.
   # Before changing this value read the documentation for this option
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
+  environment.shells = [ pkgs.zsh ];
+  programs.zsh.enable = true;
   system.stateVersion = "26.05"; # Did you read the comment?
 
 }
