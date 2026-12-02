@@ -56,6 +56,7 @@ in {
     #Perso
     discord
     steam
+    ankama-launcher
     obsidian
     libreoffice
     
